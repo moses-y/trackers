@@ -72,6 +72,7 @@
 
 
 
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -83,7 +84,7 @@
       "url": "https://roboflow.com",
       "description": "Roboflow builds computer vision infrastructure and tools for training and deploying vision AI models.",
       "foundingDate": "2019",
-      "logo": "../../assets/logo-trackers-violet.svg",
+      "logo": "https://trackers.roboflow.com/latest/assets/logo-trackers-violet.svg",
       "sameAs": [
         "https://github.com/roboflow",
         "https://twitter.com/roboflow",
@@ -107,6 +108,8 @@
       "downloadUrl": "https://pypi.org/project/trackers/",
       "codeRepository": "https://github.com/roboflow/trackers",
       "programmingLanguage": "Python",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "softwareVersion": "2.7.1",
       "author": {
         "@id": "https://roboflow.com/#organization"
       },
@@ -135,10 +138,6 @@
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://trackers.roboflow.com/latest/api/evals/"
-  },
-  "image": {
-    "@type": "ImageObject",
-    "url": "https://trackers.roboflow.com/latest/assets/logo-trackers-violet.svg"
   },
   "author": {
     "@type": "Organization",
@@ -171,6 +170,27 @@
 
 
 
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://trackers.roboflow.com/latest/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Evals",
+      "item": "https://trackers.roboflow.com/latest/api/evals/"
+    }
+  ]
+}
+</script>
 
 
 
@@ -2923,8 +2943,9 @@ otherwise after the ground-truth file stem.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If an unsupported metric family is requested, or if <code>class_config</code> is neither a supported
-preset name nor a <code>MOTClassConfig</code>.</p>
+                <p>If an unsupported metric family is requested, if <code>class_config</code> is neither a supported
+preset name nor a <code>MOTClassConfig</code>, or if a ground-truth row not marked ignored has a class below 1
+that <code>class_config</code> does not name.</p>
               </div>
             </td>
           </tr>
@@ -3072,7 +3093,7 @@ parent of the sequence folders (MOT layout) or sequence files
             <td>
               <div class="doc-md-description">
                 <p>Optional sequence map. If provided, only those sequences are
-evaluated.</p>
+evaluated, and their ground-truth files guide layout detection.</p>
               </div>
             </td>
             <td>
@@ -3186,8 +3207,9 @@ Defaults to "mot17".</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If no sequences are found, if an unsupported metric family is requested, or if <code>class_config</code>
-is neither a supported preset name nor a <code>MOTClassConfig</code>.</p>
+                <p>If no sequences are found, if an unsupported metric family is requested, if <code>class_config</code>
+is neither a supported preset name nor a <code>MOTClassConfig</code>, or if a ground-truth row not marked ignored
+has a class below 1 that <code>class_config</code> does not name.</p>
               </div>
             </td>
           </tr>
@@ -3598,6 +3620,30 @@ metrics.</p>
     </table>
 
 
+<p><span class="doc-section-title">Warns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>UserWarning</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If requested columns have no computed value. Invalid columns are skipped;
+if none remain, the default columns are shown.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
     </div>
 
 </div>
@@ -3954,6 +4000,30 @@ metrics.</p>
             <td>
               <div class="doc-md-description">
                 <p>Formatted table string.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Warns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>UserWarning</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If requested columns have no computed value. Invalid columns are skipped;
+if none remain, the default columns are shown.</p>
               </div>
             </td>
           </tr>
